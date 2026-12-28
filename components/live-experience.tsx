@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import type { ProgrammeEvent, SportsProgramme } from '@/lib/sports/programme';
 import { applyParticipation, createFanProgress, FanProgress } from '@/lib/participation/progress';
 
@@ -125,6 +126,7 @@ export function LiveExperience() {
         <div className="uw-event__teams"><strong>{event.home?.name ?? 'TBC'}</strong><em>{event.homeScore ?? '—'} : {event.awayScore ?? '—'}</em><strong>{event.away?.name ?? 'TBC'}</strong></div>
         <p className="uw-event__prompt">{isLive ? `${event.competition} · LIVE NOW` : `${timeLabel} · ${event.competition}`}</p>
         <div className="uw-event__actions">{actions.map((action) => { const key = `${event.id}:${action.id}`; return <button key={action.id} disabled={joined[key]} onClick={() => void participate(event, action)}>{joined[key] ? 'JOINED ✓' : `${action.label} +${action.points}XP`}</button>; })}</div>
+        <Link className="uw-event__centre-link" href={`/matches/${encodeURIComponent(event.id)}`}>OPEN MATCH CENTRE ↗</Link>
       </article>;
     })}</div> : <div className="uw-live-world__empty">{hasProgramme ? 'NO VERIFIED EVENTS IN THE CURRENT WINDOW.' : 'CONNECTING TO THE SPORTS WORLD…'}</div>}
   </section>;
