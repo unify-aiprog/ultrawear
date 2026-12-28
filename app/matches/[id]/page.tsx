@@ -86,8 +86,8 @@ export default async function MatchPage({ params }: Props) {
   const updatedAt = 'updatedAt' in event ? event.updatedAt : event.occurredAt;
   const status = event.status;
   const competition = event.competition;
-  const start = event.startsAt ?? event.occurredAt;
-  const source = event.provider ?? event.source?.name ?? 'Unknown source';
+  const start = 'startsAt' in event ? event.startsAt : event.occurredAt;
+  const source = 'provider' in event ? event.provider : event.source.name;
 
   return <main className="uw-match-centre">
     <nav className="uw-match-centre__crumb"><Link href="/matches">MATCHES</Link><span>/</span><span>{competition}</span></nav>
