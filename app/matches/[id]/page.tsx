@@ -82,7 +82,7 @@ export default async function MatchPage({ params }: Props) {
   const event = result.event;
   const home = typeof event.home === 'string' ? event.home : event.home?.name ?? 'Home';
   const away = typeof event.away === 'string' ? event.away : event.away?.name ?? 'Away';
-  const isDemo = result.kind === 'demo' || event.provider.toLowerCase().includes('simulator');
+  const isDemo = result.kind === 'demo' || ('provider' in event && event.provider.toLowerCase().includes('simulator'));
   const updatedAt = 'updatedAt' in event ? event.updatedAt : event.occurredAt;
   const status = event.status;
   const competition = event.competition;
